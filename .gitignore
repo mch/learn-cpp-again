@@ -22,3 +22,6 @@ _deps/
 
 # Testing
 Testing/
+
+# Clangd cache
+.cache/

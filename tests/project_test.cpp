@@ -2,6 +2,10 @@
 
 #include "project.h"
 
+TEST(MathTest, SubNumbers) {
+    EXPECT_EQ(sub(5, 2), 3);
+}
+
 TEST(MathTest, AddPositiveNumbers) {
     EXPECT_EQ(add(2, 3), 5);
     EXPECT_EQ(add(10, 20), 30);
