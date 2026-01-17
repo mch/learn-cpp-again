@@ -1,4 +1,5 @@
 {
+    "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
     "name": "C++ Development",
     "build": {
         "dockerfile": "Dockerfile"
@@ -37,5 +38,6 @@
     "remoteEnv": {
         "ASAN_OPTIONS": "detect_leaks=1:symbolize=1",
         "UBSAN_OPTIONS": "print_stacktrace=1"
-    }
+    },
+    "containerUser": "vscode"
 }
