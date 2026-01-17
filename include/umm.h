@@ -4,7 +4,10 @@ int mul(int a, int b);
 class Aclass {
    public:
     Aclass();
-    Aclass(const Aclass& /*original*/);
+    Aclass(const Aclass& /*other*/);
+    Aclass(const Aclass&& other) noexcept;
+    Aclass& operator=(const Aclass& other);
+    Aclass& operator=(Aclass&& other) noexcept;
     ~Aclass();
     void say();
 

@@ -5,9 +5,9 @@
 #include "umm.h"
 
 int main() {
-    int const result = add(5, 3);
+    int const RESULT = add(5, 3);
     std::cout << "Hello world" << std::endl;
-    std::cout << "5 + 3 = " << result << std::endl;
+    std::cout << "5 + 3 = " << RESULT << std::endl;
     std::cout << "5 * 3 = " << mul(5, 3) << std::endl;
     std::cout << "5 - 3 = " << sub(5, 3) << std::endl;
 
@@ -23,7 +23,7 @@ int main() {
     a->say();
     std::cout << "say called " << a->num_say_call << std::endl;
     Aclass const& d = *a;  // reference
-    Aclass const e = *a;   // copy
+    Aclass const E = *a;   // copy
     std::cout << "say called " << (*a).num_say_call << std::endl;
     std::cout << "say called " << d.num_say_call << std::endl;
     delete a;
