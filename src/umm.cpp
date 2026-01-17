@@ -7,7 +7,7 @@ int mul(int a, int b) { return a * b; }
 
 Aclass::Aclass() { std::cout << "Aclass constructor" << std::endl; }
 
-Aclass::Aclass(const Aclass& original) {
+Aclass::Aclass(const Aclass& /*original*/) {
     std::cout << "Aclass copy constructor" << std::endl;
     // num_say_call = original.num_say_call;
 }

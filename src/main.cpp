@@ -5,7 +5,7 @@
 #include "umm.h"
 
 int main() {
-    int result = add(5, 3);
+    int const result = add(5, 3);
     std::cout << "Hello world" << std::endl;
     std::cout << "5 + 3 = " << result << std::endl;
     std::cout << "5 * 3 = " << mul(5, 3) << std::endl;
@@ -19,16 +19,16 @@ int main() {
     // 0xffffffff1234134 a 0x1234123423452345
     // ----
 
-    Aclass* a = new Aclass();
+    auto* a = new Aclass();
     a->say();
     std::cout << "say called " << a->num_say_call << std::endl;
-    Aclass& d = *a;  // reference
-    Aclass e = *a;   // copy
+    Aclass const& d = *a;  // reference
+    Aclass const e = *a;   // copy
     std::cout << "say called " << (*a).num_say_call << std::endl;
     std::cout << "say called " << d.num_say_call << std::endl;
     delete a;
 
-    Aclass* c = NULL;
+    Aclass* c = nullptr;
     {
         // Stack
         // ------
