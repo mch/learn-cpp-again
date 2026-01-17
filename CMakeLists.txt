@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Library
-add_library(project_lib src/project.cpp)
+add_library(project_lib src/project.cpp src/umm.cpp)
 target_include_directories(project_lib PUBLIC include)
 
 # Executable
