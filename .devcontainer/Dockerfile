@@ -10,6 +10,7 @@ RUN apt-get update \
     clang-tools-15 \
     clang-tidy-15 \
     clang-format-15 \
+    clangd \
     lldb-15 \
     lld-15 \
     libc++-15-dev \
