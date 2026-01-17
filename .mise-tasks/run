@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Run program"
+#MISE alias="r"
+#MISE depends=["build"]
+
+cd build
+./main

@@ -7,6 +7,10 @@
         "command": "mise r test"
     },
     {
+        "label": "Run program",
+        "command": "mise r run"
+    },
+    {
         "label": "Build",
         "command": "mise r build",
         //"args": [],
