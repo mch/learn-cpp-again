@@ -2,7 +2,7 @@
 int mul(int a, int b);
 
 class Aclass {
-    public:
+   public:
     Aclass();
     Aclass(const Aclass&);
     ~Aclass();
