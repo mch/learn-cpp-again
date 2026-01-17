@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Run unit tests"
+#MISE alias="t"
+#MISE depends=["build"]
+
+cd build
+./project_test

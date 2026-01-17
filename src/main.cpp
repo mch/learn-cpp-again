@@ -10,6 +10,8 @@ int main() {
     std::cout << "Hello world" << std::endl;
     std::cout << "5 + 3 = " << result << std::endl;
     std::cout << "5 * 3 = " << mul(5, 3) << std::endl;
+    std::cout << "5 - 3 = " << sub(5, 3) << std::endl;
+
 
     // heap
     // 0x1234123423452345 a {}
