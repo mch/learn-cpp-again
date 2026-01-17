@@ -15,6 +15,10 @@
         "command": "mise r format"
     },
     {
+        "label": "Lint code",
+        "command": "mise r lint"
+    },
+    {
         "label": "Build",
         "command": "mise r build",
         //"args": [],

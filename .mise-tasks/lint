@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Lint source code"
+#MISE alias="l"
+
+clang-tidy -p build src/*.cpp include/*.h
