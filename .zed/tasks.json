@@ -11,6 +11,10 @@
         "command": "mise r run"
     },
     {
+        "label": "Format code",
+        "command": "mise r format"
+    },
+    {
         "label": "Build",
         "command": "mise r build",
         //"args": [],
