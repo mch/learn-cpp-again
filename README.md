@@ -46,6 +46,39 @@ Or run the test executable directly:
 ./build/project_test
 ```
 
-## Development Container
+## Development Tools
 
-This project includes a devcontainer configuration. Open the project in VS Code and select "Reopen in Container" to use the pre-configured development environment.
+### Sanitizers
+
+Build with sanitizers enabled to catch bugs at runtime:
+
+```bash
+# AddressSanitizer + UndefinedBehaviorSanitizer
+mkdir build && cd build
+cmake -DENABLE_ASAN=ON -DENABLE_UBSAN=ON ..
+make
+ctest --output-on-failure
+
+# ThreadSanitizer (for multi-threaded code)
+cmake -DENABLE_TSAN=ON ..
+make
+ctest --output-on-failure
+```
+
+### Static Analysis
+
+```bash
+# Run clang-tidy on your code
+clang-tidy -p build src/yourfile.cpp
+
+# Run cppcheck
+cppcheck --enable=all --std=c++17 src/
+```
+
+### Memory Checking
+
+```bash
+# Run with Valgrind
+valgrind --leak-check=full ./build/project_test
+```
+

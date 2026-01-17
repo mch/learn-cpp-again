@@ -1,6 +1,8 @@
 {
     "name": "C++ Development",
-    "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu-22.04",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {
             "installZsh": true,
@@ -12,14 +14,28 @@
         "vscode": {
             "extensions": [
                 "ms-vscode.cpptools",
+                "ms-vscode.cpptools-extension-pack",
                 "ms-vscode.cmake-tools",
-                "xaver.clang-format"
+                "xaver.clang-format",
+                "llvm-vs-code-extensions.vscode-clangd",
+                "notskm.clang-tidy",
+                "twxs.cmake",
+                "ms-vscode.makefile-tools"
             ],
             "settings": {
                 "C_Cpp.clang_format_style": "file",
-                "editor.formatOnSave": true
+                "C_Cpp.codeAnalysis.clangTidy.enabled": true,
+                "C_Cpp.codeAnalysis.clangTidy.runAutomatically": true,
+                "editor.formatOnSave": true,
+                "cmake.configureOnOpen": false,
+                "C_Cpp.default.cppStandard": "c++17",
+                "C_Cpp.default.compilerArgs": ["-Wall", "-Wextra", "-Wpedantic"]
             }
         }
     },
-    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}"
+    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+    "remoteEnv": {
+        "ASAN_OPTIONS": "detect_leaks=1:symbolize=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1"
+    }
 }
