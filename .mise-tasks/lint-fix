@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Lint and fix source code"
+#MISE alias="lf"
+
+clang-tidy -p build src/*.cpp include/*.h --fix

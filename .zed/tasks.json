@@ -19,6 +19,10 @@
         "command": "mise r lint"
     },
     {
+        "label": "Lint and fix code",
+        "command": "mise r lint-fix"
+    },
+    {
         "label": "Build",
         "command": "mise r build",
         //"args": [],
