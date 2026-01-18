@@ -19,7 +19,7 @@ TEST(StringUtils, trim_removes_leading_and_trailing_whitespace)
         "",
         "  ",
         "  both trim  ",
-        // "\t\tboth trim tabs\t\t"
+        "\t\tboth trim tabs\t\t"
     };
     std::vector<std::string> result = {};
     result.reserve(test_strings.size());
