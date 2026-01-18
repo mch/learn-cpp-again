@@ -45,7 +45,8 @@ RUN update-alternatives --install /usr/bin/clang clang /usr/bin/clang-15 100 \
 RUN apt-get -y install --no-install-recommends curl && \
     install -dm 755 /etc/apt/keyrings && \
     curl -fsSL https://mise.jdx.dev/gpg-key.pub | gpg --dearmor -o /etc/apt/keyrings/mise-archive-keyring.gpg 1> /dev/null && \
-    echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=arm64] https://mise.jdx.dev/deb stable main" | tee /etc/apt/sources.list.d/mise.list && \
+    ARCH=$(dpkg --print-architecture) && \
+    echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=${ARCH}] https://mise.jdx.dev/deb stable main" | tee /etc/apt/sources.list.d/mise.list && \
     apt-get update -y && \
     apt-get install -y mise && \
     mise use -g watchexec@latest node@latest "npm:@devcontainers/cli@latest" && \
