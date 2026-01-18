@@ -3,6 +3,6 @@
 #include <string>
 
 class StringUtils {
-public:
-static std::string trim(const std::string& input);
+   public:
+    static std::string trim(const std::string& input);
 };

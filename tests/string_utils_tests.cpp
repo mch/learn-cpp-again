@@ -13,8 +13,8 @@ TEST(StringUtils, trim_removes_leading_and_trailing_whitespace)
     // - non-breaking space??
     // - other code points?
     const std::vector<std::string> test_strings = {
-        "no trim"
-        // "  left trim",
+        "no trim",
+        "  left trim",
         // "right trim  ",
         // "  both trim  ",
         // "\t\tboth trim tabs\t\t"
