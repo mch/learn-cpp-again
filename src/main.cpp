@@ -29,11 +29,12 @@ int main() {
         c->say();
     }
     // what is c? what happens if we use it?
-    // this should be a use after free
-    std::cout << "this is technically illegal:" << std::endl;
-    std::cout << c->num_say_call << std::endl;
-    c->say();
-    std::cout << c->num_say_call << std::endl;
+    // this should be a use after free, which valgrind (with no args) does not
+    // find, but the sanitizers do.
+    // std::cout << "this is technically illegal:" << std::endl;
+    // std::cout << c->num_say_call << std::endl;
+    // c->say();
+    // std::cout << c->num_say_call << std::endl;
 
     std::cout << "end of program" << std::endl;
     return 0;
