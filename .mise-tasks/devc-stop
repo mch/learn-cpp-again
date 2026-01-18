@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Stop and remove the devcontainer"
+
+CONTAINER=$(docker ps --filter "label=devcontainer.local_folder=$(pwd)" -q)
+# TODO check if container was found, exit if not
+docker stop "$CONTAINER"
+docker rm "$CONTAINER"
+echo "Stopped and removed container $CONTAINER"

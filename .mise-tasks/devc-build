@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Build the devcontainer"
+
+devcontainer build --workspace-folder .
