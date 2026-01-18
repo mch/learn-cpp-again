@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #MISE description="Build"
 #MISE alias="b"
-#MISE sources=["src/**/*.cpp", "include/**/*.h*"]
+#MISE sources=["src/**/*.cpp", "include/**/*.h*", "tests/*.cpp"]
 #MISE outputs=["build/main", "build/project_test"]
 
 mkdir -p build
