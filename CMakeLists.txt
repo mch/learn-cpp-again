@@ -36,7 +36,7 @@ if(ENABLE_TSAN)
 endif()
 
 # Library
-add_library(project_lib src/project.cpp src/umm.cpp)
+add_library(project_lib src/project.cpp src/umm.cpp src/string_utils.cpp)
 target_include_directories(project_lib PUBLIC include)
 
 # Executable
