@@ -18,13 +18,13 @@ TEST(StringUtils, trim_removes_leading_and_trailing_whitespace)
         "right trim  ",
         "",
         "  ",
-        // "  both trim  ",
+        "  both trim  ",
         // "\t\tboth trim tabs\t\t"
     };
     std::vector<std::string> result = {};
-    for (size_t index = 0; index < test_strings.size(); ++index) {
-        auto input = test_strings[index];
-        result.push_back(StringUtils::trim(input));
+    result.reserve(test_strings.size());
+    for (const auto & input : test_strings) {
+         result.push_back(StringUtils::trim(input));
     }
     ApprovalTests::Approvals::verifyAll(result);
 }
