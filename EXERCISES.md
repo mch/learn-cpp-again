@@ -2,18 +2,12 @@
 
 This document contains a progressive series of exercises to help you refresh your C++ knowledge and learn modern C++ features through C++17. Each exercise builds on previous concepts and introduces new language features.
 
-## Prerequisites
-
-- CMake build system
-- Google Test framework (already configured)
-- C++17 compiler
-
 ## How to Approach These Exercises
 
 1. Create one new class/module per exercise in `src/` and `include/`
 2. Write tests in `tests/` using Google Test
 3. Update `CMakeLists.txt` as needed
-4. Run tests frequently: `cd build && ctest --output-on-failure`
+4. Run tests continuously: `mise watch test`
 5. Focus on understanding the "why" behind modern C++ features
 
 ---
