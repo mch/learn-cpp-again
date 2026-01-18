@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/cpp:ubuntu-22.04
+FROM mcr.microsoft.com/devcontainers/cpp:ubuntu-24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -41,18 +41,20 @@ RUN update-alternatives --install /usr/bin/clang clang /usr/bin/clang-15 100 \
     && update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-15 100 \
     && update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-15 100
 
+# Install and configure mise
 RUN apt-get -y install --no-install-recommends curl && \
     install -dm 755 /etc/apt/keyrings && \
     curl -fsSL https://mise.jdx.dev/gpg-key.pub | gpg --dearmor -o /etc/apt/keyrings/mise-archive-keyring.gpg 1> /dev/null && \
     echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=arm64] https://mise.jdx.dev/deb stable main" | tee /etc/apt/sources.list.d/mise.list && \
     apt-get update -y && \
-    apt-get install -y mise
+    apt-get install -y mise && \
+    mise use -g watchexec@latest node@latest "npm:@devcontainers/cli@latest" && \
+    mise x -- npm install -g npm
 
 # APT clean up
 RUN apt-get autoremove -y \
     && apt-get clean -y \
     && rm -rf /var/lib/apt/lists/*
-
 
 # Set default compiler to clang
 ENV CC=clang
