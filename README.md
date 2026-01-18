@@ -6,73 +6,80 @@ A C++ project with CMake build system and Google Test integration.
 
 ```
 .
-├── .clang-format          # Code formatting configuration (Google style, indent 4, column limit 100)
+├── .clang-format          # Code formatting configuration
+├── .clang-tidy            # Code linting configuration
 ├── .devcontainer/         # VS Code devcontainer configuration
+├── .mise-tasks/           # Mise task scripts
+├── .zed/                  # Project specific Zed configuration
+├── build*                 # CMake build outputs
 ├── CMakeLists.txt         # CMake build configuration
 ├── include/               # Header files
-│   └── project.h
 ├── src/                   # Source files
-│   ├── project.cpp
-│   └── main.cpp
 └── tests/                 # Unit tests
-    └── project_test.cpp
 ```
 
-## Building the Project
+## Mise
+This project uses [mise-en-place](https://mise.jdx.dev/) for installing some tools and as a task runner.
+
+Most common development tasks can be run with mise. Use `mise run` (`mise r` for short) to see a list of scripts.
+
+### Building the Project
 
 ```bash
-mkdir build
-cd build
-cmake ..
-make
+mise r build
 ```
 
-## Running the Application
+### Running the Application
 
 ```bash
-./build/main
+mise r run
 ```
 
-## Running Tests
+### Running Tests
 
 ```bash
-cd build
-ctest --output-on-failure
+mise r test
 ```
 
-Or run the test executable directly:
+### Watch mode
+Mise can run tasks in response to filesystem changes. This is useful for tests for example:
 
 ```bash
-./build/project_test
+mise watch test
 ```
 
-## Development Tools
+### Code Formatting
+
+Use clang-format to maintain consistent style:
+
+```bash
+mise r format
+```
+
+### Linting / Static Analysis
+
+Use clang-tidy to check for errors:
+
+```bash
+mise r lint
+```
+
+It can also automatically fix some problems:
+```bash
+mise r lint-fix
+```
+
+Cppcheck could also be used, but is not wrapped in a mise task yet:
+```bash
+cppcheck --enable=all --std=c++17 src/
+```
 
 ### Sanitizers
 
 Build with sanitizers enabled to catch bugs at runtime:
 
 ```bash
-# AddressSanitizer + UndefinedBehaviorSanitizer
-mkdir build && cd build
-cmake -DENABLE_ASAN=ON -DENABLE_UBSAN=ON ..
-make
-ctest --output-on-failure
-
-# ThreadSanitizer (for multi-threaded code)
-cmake -DENABLE_TSAN=ON ..
-make
-ctest --output-on-failure
-```
-
-### Static Analysis
-
-```bash
-# Run clang-tidy on your code
-clang-tidy -p build src/yourfile.cpp
-
-# Run cppcheck
-cppcheck --enable=all --std=c++17 src/
+mise r run-with-sanitizers
 ```
 
 ### Memory Checking
@@ -81,4 +88,26 @@ cppcheck --enable=all --std=c++17 src/
 # Run with Valgrind
 valgrind --leak-check=full ./build/project_test
 ```
+
+
+## Devcontainer
+This project includes a [devcontainer](https://containers.dev) definition and is the recommended way to work with this project, as it eliminates the need to install a bunch of tools on your host that might conflict or have version differences with other tools you use.
+
+Using the devcontainer requires that you have [Docker](https://www.docker.com/) installed.
+
+## Zed
+The recommended development environment is [Zed](https://zed.dev/). Zed should show a toast in the lower right corner when opening this project for the first time, asking if you want to open the project in the devcontainer. Say yes.
+
+Zed devcontainer support is early, and so there are several limitations to work around:
+- Zed doesn't use the correct shell when opening a terminal inside the devcontainer. Manually run zsh after opening the terminal.
+- Zed doesn't have a way to easily rebuild the devcontainer. Instead, close the Zed window, stop the container, and rebuild it manually:
+  ```shell
+  mise r devc-stop
+  mise r devc-build
+  ```
+  Then reopen the directory in Zed and let it prompt to open in the devcontainer.
+
+### Tasks
+Most mise tasks can be easily invoked from within Zed using the "task: spawn" command.
+
 
