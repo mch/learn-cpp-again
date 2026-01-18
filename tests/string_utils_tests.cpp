@@ -15,7 +15,7 @@ TEST(StringUtils, trim_removes_leading_and_trailing_whitespace)
     const std::vector<std::string> test_strings = {
         "no trim",
         "  left trim",
-        // "right trim  ",
+        "right trim  ",
         // "  both trim  ",
         // "\t\tboth trim tabs\t\t"
     };

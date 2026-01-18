@@ -13,5 +13,10 @@ std::string StringUtils::trim(const std::string &input) {
             non_space_encountered = true;
         }
     }
+
+    const size_t ugh = result.find_last_not_of(" ");
+    if (ugh != std::string::npos) {
+        result = result.substr(0, ugh + 1);
+    }
     return result;
 }
