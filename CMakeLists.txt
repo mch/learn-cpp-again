@@ -63,8 +63,8 @@ FetchContent_MakeAvailable(ApprovalTests)
 
 enable_testing()
 
-add_executable(project_test tests/project_test.cpp)
-target_link_libraries(project_test PRIVATE project_lib gtest_main)
+add_executable(project_test tests/main.cpp tests/project_test.cpp tests/string_utils_tests.cpp)
+target_link_libraries(project_test PRIVATE ApprovalTests::ApprovalTests project_lib gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(project_test)
