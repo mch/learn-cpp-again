@@ -4,19 +4,10 @@
 
 std::string StringUtils::trim(const std::string &input) {
     std::string result;
-    bool non_space_encountered = false;
-    for (std::string::const_iterator iter = input.begin(); iter != input.end(); ++iter) {
-        if (non_space_encountered) {
-            result.push_back(*iter);
-        } else if (*iter != ' ') {
-            result.push_back(*iter);
-            non_space_encountered = true;
-        }
-    }
-
-    const size_t ugh = result.find_last_not_of(" ");
-    if (ugh != std::string::npos) {
-        result = result.substr(0, ugh + 1);
+    const size_t first_non_space = input.find_first_not_of(" ");
+    const size_t last_non_space = input.find_last_not_of(" ");
+    if (first_non_space != std::string::npos && last_non_space != std::string::npos) {
+        result = input.substr(first_non_space, last_non_space + 1);
     }
     return result;
 }
