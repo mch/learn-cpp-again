@@ -9,11 +9,10 @@
 auto directoryDisposer =
     ApprovalTests::Approvals::useApprovalsSubdirectory("approval_tests");
 
-// This doesn't quite work yet because the zed command is not in the devcontainer.
-ApprovalTests::DiffInfo zed() {
-    return {"zed", "--diff {Received} {Approved}", ApprovalTests::Type::TEXT};
+ApprovalTests::DiffInfo console() {
+    return {"diff", "{Received} {Approved}", ApprovalTests::Type::TEXT};
 }
 
 auto defaultReporterDisposer = ApprovalTests::Approvals::useAsDefaultReporter(
-    std::make_shared<ApprovalTests::GenericDiffReporter>(zed())
+    std::make_shared<ApprovalTests::GenericDiffReporter>(console())
 );
