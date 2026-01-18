@@ -15,9 +15,7 @@ Aclass::Aclass(const Aclass&& other) noexcept : num_say_call(other.num_say_call)
     std::cout << "Aclass move constructor" << std::endl;
 }
 
-void Aclass::swap(Aclass& other) noexcept {
-    std::swap(num_say_call, other.num_say_call);
-}
+void Aclass::swap(Aclass& other) noexcept { std::swap(num_say_call, other.num_say_call); }
 
 // copy and swap with move, using move constructor
 Aclass& Aclass::operator=(Aclass other) {
