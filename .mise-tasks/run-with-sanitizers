@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Run unit tests and program with sanitizers enabled"
+#MISE sources=["src/**/*.cpp", "include/**/*.h*"]
+#MISE outputs=["build-sanitizers/main", "build-sanitizers/project_test"]
+
+mkdir -p build-sanitizers
+cd build-sanitizers
+cmake -DENABLE_ASAN=ON -DENABLE_UBSAN=ON ..
+make
+ctest --output=on-failure
+./main
