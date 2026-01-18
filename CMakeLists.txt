@@ -54,6 +54,13 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
+# Approval Tests
+FetchContent_Declare(ApprovalTests
+        GIT_REPOSITORY https://github.com/approvals/ApprovalTests.cpp.git
+        GIT_TAG master)
+
+FetchContent_MakeAvailable(ApprovalTests)
+
 enable_testing()
 
 add_executable(project_test tests/project_test.cpp)
