@@ -1,4 +1,9 @@
 #pragma once
+
+void silly();
+
+int add(int a, int b);
+int sub(int a, int b);
 int mul(int a, int b);
 
 class Aclass {

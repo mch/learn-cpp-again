@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "project.h"
+#include "silly.h"
 
 TEST(MathTest, SubNumbers) {
     EXPECT_EQ(sub(5, 2), 3);

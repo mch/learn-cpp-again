@@ -36,7 +36,7 @@ if(ENABLE_TSAN)
 endif()
 
 # Library
-add_library(project_lib src/project.cpp src/umm.cpp src/string_utils.cpp)
+add_library(project_lib src/silly.cpp src/string_utils.cpp)
 target_include_directories(project_lib PUBLIC include)
 
 # Executable
@@ -63,7 +63,7 @@ FetchContent_MakeAvailable(ApprovalTests)
 
 enable_testing()
 
-add_executable(project_test tests/main.cpp tests/project_test.cpp tests/string_utils_tests.cpp)
+add_executable(project_test tests/main.cpp tests/silly_test.cpp tests/string_utils_test.cpp)
 target_link_libraries(project_test PRIVATE ApprovalTests::ApprovalTests project_lib gtest_main)
 
 include(GoogleTest)
