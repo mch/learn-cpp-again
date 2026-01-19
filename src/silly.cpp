@@ -37,7 +37,6 @@ void silly() {
     // Do all strings have the same allocator?
     std::string greeting = "hello";
     auto allocator = greeting.get_allocator();
-    std::cout << "String allocator max size: " << allocator.max_size() << std::endl;
 
     std::string curse = "drats";
     auto allocator2 = curse.get_allocator();

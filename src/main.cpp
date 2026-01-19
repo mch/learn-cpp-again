@@ -1,7 +1,10 @@
 #include "silly.h"
 
+void swapabble();
+
 int main() {
-    silly();
+    //silly();
+    swapabble();
 
     return 0;
 }

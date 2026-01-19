@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.14)
 project(learn-cpp-again VERSION 1.0.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -36,7 +36,7 @@ if(ENABLE_TSAN)
 endif()
 
 # Library
-add_library(project_lib src/silly.cpp src/string_utils.cpp)
+add_library(project_lib src/silly.cpp src/string_utils.cpp src/swappable.cpp)
 target_include_directories(project_lib PUBLIC include)
 
 # Executable
