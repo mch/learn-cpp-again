@@ -1,5 +1,8 @@
 #include <vector>
 #include "gtest/gtest.h"
+#include <fmt/ranges.h>
+#define APPROVAL_TESTS_DEFAULT_STREAM_CONVERTER FmtToString
+
 #include "ApprovalTests.hpp"
 
 #include "string_utils.h"
@@ -26,3 +29,15 @@ TEST(StringUtils, TrimRemovesLeadingAndTrailingWhitespace)
     }
     ApprovalTests::Approvals::verifyAll(result);
     }
+
+TEST(StringUtils, Split) {
+    const std::vector<std::string> testString = {
+        ""
+    };
+    std::vector<std::vector<std::string>> result = {};
+    result.reserve(testString.size());
+    for (const auto& input : testString) {
+        result.push_back(StringUtils::split(input, ','));
+    }
+    ApprovalTests::Approvals::verifyAll(result);
+}

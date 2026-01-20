@@ -1,4 +1,6 @@
 #include <memory>
+#include <fmt/ranges.h>
+#define APPROVAL_TESTS_DEFAULT_STREAM_CONVERTER FmtToString
 #include "reporters/DiffReporter.h"
 #include "reporters/GenericDiffReporter.h"
 #define APPROVALS_GOOGLETEST
