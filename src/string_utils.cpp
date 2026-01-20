@@ -14,5 +14,14 @@ std::string StringUtils::trim(const std::string& input) {
 }
 
 std::vector<std::string> StringUtils::split(const std::string& input, char delim) {
-    return {input};
+    std::vector<std::string> result{};
+    size_t start = 0;
+    auto pos = input.find(delim);
+    while (pos != std::string::npos) {
+        result.push_back(input.substr(start, pos));
+        start = pos + 1;
+        pos = input.find(delim, start);
+    }
+    result.push_back(input.substr(start, input.size()));
+    return result;
 }

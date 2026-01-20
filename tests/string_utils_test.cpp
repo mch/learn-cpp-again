@@ -33,7 +33,8 @@ TEST(StringUtils, TrimRemovesLeadingAndTrailingWhitespace)
 TEST(StringUtils, Split) {
     const std::vector<std::string> testString = {
         "",
-        "no delims"
+        "no delims",
+        " a delim,ok"
     };
     std::vector<std::vector<std::string>> result = {};
     result.reserve(testString.size());
