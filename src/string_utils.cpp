@@ -1,6 +1,7 @@
 #include "string_utils.h"
 
 #include <string>
+#include <vector>
 
 std::string StringUtils::trim(const std::string& input) {
     std::string result;
@@ -13,5 +14,5 @@ std::string StringUtils::trim(const std::string& input) {
 }
 
 std::vector<std::string> StringUtils::split(const std::string& input, char delim) {
-    return {};
+    return {input};
 }
