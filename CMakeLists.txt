@@ -61,10 +61,17 @@ FetchContent_Declare(ApprovalTests
 
 FetchContent_MakeAvailable(ApprovalTests)
 
+# fmt
+FetchContent_Declare(
+  fmt
+  GIT_REPOSITORY https://github.com/fmtlib/fmt
+  GIT_TAG        e69e5f977d458f2650bb346dadf2ad30c5320281) # 10.2.1
+FetchContent_MakeAvailable(fmt)
+
 enable_testing()
 
 add_executable(project_test tests/main.cpp tests/silly_test.cpp tests/string_utils_test.cpp)
-target_link_libraries(project_test PRIVATE ApprovalTests::ApprovalTests project_lib gtest_main)
+target_link_libraries(project_test PRIVATE ApprovalTests::ApprovalTests project_lib gtest_main fmt::fmt)
 
 include(GoogleTest)
 gtest_discover_tests(project_test)
