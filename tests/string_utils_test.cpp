@@ -43,3 +43,15 @@ TEST(StringUtils, Split) {
     }
     ApprovalTests::Approvals::verifyAll(result);
 }
+
+TEST(StringUtils, Join) {
+    const std::vector<std::vector<std::string>> testParts = {
+        {}
+    };
+    std::vector<std::string> result = {};
+    result.reserve(testParts.size());
+    for (const auto& input : testParts) {
+        result.push_back(StringUtils::join(input, ", s"));
+    }
+    ApprovalTests::Approvals::verifyAll(result);
+}
