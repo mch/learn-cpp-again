@@ -27,5 +27,9 @@ std::vector<std::string> StringUtils::split(const std::string& input, char delim
 }
 
 std::string StringUtils::join(const std::vector<std::string>& parts, const std::string& separator) {
-    return "";
+    std::string output{};
+    if (parts.empty()) {
+        return "";
+    }
+    return parts[0];
 }
