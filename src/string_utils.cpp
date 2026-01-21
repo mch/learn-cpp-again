@@ -31,5 +31,8 @@ std::string StringUtils::join(const std::vector<std::string>& parts, const std::
     if (parts.empty()) {
         return "";
     }
-    return parts[0];
+    for (size_t n{}; const auto part : parts) {
+        output += ((n++ > 0) ? separator + part : part);
+    }
+    return output;
 }

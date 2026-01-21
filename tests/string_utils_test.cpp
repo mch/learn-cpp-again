@@ -47,7 +47,8 @@ TEST(StringUtils, Split) {
 TEST(StringUtils, Join) {
     const std::vector<std::vector<std::string>> testParts = {
         {},
-        {"hello"}
+        {"hello"},
+        {"hello", "world"}
     };
     std::vector<std::string> result = {};
     result.reserve(testParts.size());
