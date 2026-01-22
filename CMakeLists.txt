@@ -54,6 +54,15 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
+# Google Benchmark
+FetchContent_Declare(
+    benchmark
+    GIT_REPOSITORY https://github.com/google/benchmark.git
+    GIT_TAG v1.9.5
+)
+
+FetchContent_MakeAvailable(benchmark)
+
 # Approval Tests
 FetchContent_Declare(ApprovalTests
         GIT_REPOSITORY https://github.com/approvals/ApprovalTests.cpp.git
@@ -71,7 +80,12 @@ FetchContent_MakeAvailable(fmt)
 enable_testing()
 
 add_executable(project_test tests/main.cpp tests/silly_test.cpp tests/string_utils_test.cpp)
-target_link_libraries(project_test PRIVATE ApprovalTests::ApprovalTests project_lib gtest_main fmt::fmt)
+target_link_libraries(project_test PRIVATE
+    project_lib
+    ApprovalTests::ApprovalTests
+    benchmark::benchmark
+    gtest_main
+    fmt::fmt)
 
 include(GoogleTest)
 gtest_discover_tests(project_test)
