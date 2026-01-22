@@ -7,6 +7,10 @@
         "command": "mise r test"
     },
     {
+        "label": "Clean build outputs",
+        "command": "mise r clean"
+    },
+    {
         "label": "Run program",
         "command": "mise r run"
     },
