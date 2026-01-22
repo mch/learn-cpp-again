@@ -36,7 +36,11 @@ if(ENABLE_TSAN)
 endif()
 
 # Library
-add_library(project_lib src/silly.cpp src/string_utils.cpp src/swappable.cpp)
+add_library(project_lib
+    src/silly.cpp
+    src/string_utils.cpp
+    src/swappable.cpp
+)
 target_include_directories(project_lib PUBLIC include)
 
 # Executable
@@ -79,13 +83,27 @@ FetchContent_MakeAvailable(fmt)
 
 enable_testing()
 
-add_executable(project_test tests/main.cpp tests/silly_test.cpp tests/string_utils_test.cpp)
+add_executable(project_test
+    tests/main.cpp
+    tests/silly_test.cpp
+    tests/string_utils_test.cpp
+)
+
 target_link_libraries(project_test PRIVATE
     project_lib
     ApprovalTests::ApprovalTests
     benchmark::benchmark
     gtest_main
-    fmt::fmt)
+    fmt::fmt
+)
 
 include(GoogleTest)
 gtest_discover_tests(project_test)
+
+# Benchmark executable
+add_executable(project_benchmark
+    src/benchmark.cpp
+)
+target_link_libraries(project_benchmark PRIVATE
+    benchmark::benchmark
+)
