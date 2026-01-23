@@ -47,6 +47,14 @@ target_include_directories(project_lib PUBLIC include)
 add_executable(main src/main.cpp)
 target_link_libraries(main PRIVATE project_lib)
 
+# Cache Optimizer
+add_executable(cache_optimizer src/cache_optimizer.cpp)
+target_include_directories(cache_optimizer PRIVATE include)
+
+# Cache Example
+add_executable(cache_example src/cache_example.cpp)
+target_include_directories(cache_example PRIVATE include)
+
 # Google Test
 include(FetchContent)
 FetchContent_Declare(
