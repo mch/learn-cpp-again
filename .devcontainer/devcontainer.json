@@ -45,8 +45,7 @@
             },
         },
     },
-    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && git config --global gpg.format ssh && git config --global commit.gpgsign true",
-    "postStartCommand": "sudo chown vscode:vscode /tmp/1password-agent.sock",
+    "postStartCommand": "/dotfiles/install.sh && sudo chown vscode:vscode /tmp/1password-agent.sock && git config --global --add safe.directory ${containerWorkspaceFolder}",
     "remoteEnv": {
         "ASAN_OPTIONS": "detect_leaks=1:symbolize=1",
         "UBSAN_OPTIONS": "print_stacktrace=1",
