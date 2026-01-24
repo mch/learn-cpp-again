@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Exec a command in a running devcontainer"
+
+CONTAINER=$(docker ps --filter "label=devcontainer.local_folder=$(pwd)" -q)
+
+if [ -z "$CONTAINER" ]; then
+    echo "Error: No running devcontainer found for $(pwd)" >&2
+    exit 1
+fi
+
+devcontainer exec --container-id $CONTAINER $@

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#MISE description="Start the devcontainer with personal settings applied"
+
+CONFIG_FILE="$HOME/.config/personal-devcontainer/config.json"
+
+# Initialize command
+CMD="devcontainer up --workspace-folder ."
+
+# Check if config file exists
+if [ -f "$CONFIG_FILE" ]; then
+    echo "Found personal devcontainer config at $CONFIG_FILE"
+
+    # Check if jq is available for JSON parsing
+    if command -v jq &> /dev/null; then
+        # Read dotfiles-repository
+        DOTFILES_REPO=$(jq -r '.["dotfiles-repository"] // empty' "$CONFIG_FILE")
+        if [ -n "$DOTFILES_REPO" ]; then
+            echo "Using dotfiles repository: $DOTFILES_REPO"
+            CMD="$CMD --dotfiles-repository $DOTFILES_REPO"
+        fi
+
+        # Read dotfiles-install-command
+        DOTFILES_INSTALL=$(jq -r '.["dotfiles-install-command"] // empty' "$CONFIG_FILE")
+        if [ -n "$DOTFILES_INSTALL" ]; then
+            echo "Using dotfiles install command: $DOTFILES_INSTALL"
+            CMD="$CMD --dotfiles-install-command $DOTFILES_INSTALL"
+        fi
+
+        # Read dotfiles-mount (source) and dotfiles-target (target, defaults to /dotfiles)
+        DOTFILES_MOUNT=$(jq -r '.["dotfiles-mount"] // empty' "$CONFIG_FILE")
+        DOTFILES_TARGET=$(jq -r '.["dotfiles-target"] // "/dotfiles"' "$CONFIG_FILE")
+
+        if [ -n "$DOTFILES_MOUNT" ]; then
+            MOUNT_ARG="type=bind,source=$DOTFILES_MOUNT,target=$DOTFILES_TARGET"
+            echo "Using dotfiles mount: $MOUNT_ARG"
+            CMD="$CMD --mount $MOUNT_ARG"
+        fi
+    else
+        echo "Warning: jq not found. Install jq to use personal devcontainer config."
+        echo "Falling back to default devcontainer up command."
+    fi
+else
+    echo "No personal config found at $CONFIG_FILE, using defaults"
+fi
+
+# Execute the command
+echo "Running: $CMD"
+eval "$CMD"
