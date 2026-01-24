@@ -2,7 +2,12 @@
 #MISE description="Stop and remove the devcontainer"
 
 CONTAINER=$(docker ps --filter "label=devcontainer.local_folder=$(pwd)" -q)
-# TODO check if container was found, exit if not
+
+if [ -z "$CONTAINER" ]; then
+    echo "Error: No running devcontainer found for $(pwd)" >&2
+    exit 1
+fi
+
 docker stop "$CONTAINER"
 docker rm "$CONTAINER"
 echo "Stopped and removed container $CONTAINER"
