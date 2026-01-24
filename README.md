@@ -99,15 +99,16 @@ Using the devcontainer requires that you have [Docker](https://www.docker.com/) 
 The recommended development environment is [Zed](https://zed.dev/). Zed should show a toast in the lower right corner when opening this project for the first time, asking if you want to open the project in the devcontainer. Say yes.
 
 Zed devcontainer support is early, and so there are several limitations to work around:
+- Start the devcontainer before connecting to it with Zed by running `mise r devc-up`
+  - This is to work-around a short coming in the devcontainer cli with respect to personalization.
 - Zed doesn't use the correct shell when opening a terminal inside the devcontainer. Manually run zsh after opening the terminal.
 - Zed doesn't have a way to easily rebuild the devcontainer. Instead, close the Zed window, stop the container, and rebuild it manually:
   ```shell
   mise r devc-stop
   mise r devc-build
+  mise r devc-up
   ```
   Then reopen the directory in Zed and let it prompt to open in the devcontainer.
 
 ### Tasks
 Most mise tasks can be easily invoked from within Zed using the "task: spawn" command.
-
-

@@ -45,7 +45,7 @@
             },
         },
     },
-    "postStartCommand": "/dotfiles/install.sh && sudo chown vscode:vscode /tmp/1password-agent.sock && git config --global --add safe.directory ${containerWorkspaceFolder}",
+    "postStartCommand": "test -f /dotfiles/install.sh && /dotfiles/install.sh; sudo chown vscode:vscode /tmp/1password-agent.sock && git config --global --add safe.directory ${containerWorkspaceFolder}",
     "remoteEnv": {
         "ASAN_OPTIONS": "detect_leaks=1:symbolize=1",
         "UBSAN_OPTIONS": "print_stacktrace=1",
