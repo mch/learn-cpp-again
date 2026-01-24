@@ -2,14 +2,21 @@
     "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
     "name": "C++ Development",
     "build": {
-        "dockerfile": "Dockerfile"
+        "dockerfile": "Dockerfile",
+    },
+    "runArgs": [
+        "-v",
+        "${localEnv:HOME}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock:/tmp/1password-agent.sock",
+    ],
+    "containerEnv": {
+        "SSH_AUTH_SOCK": "/tmp/1password-agent.sock",
     },
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {
             "installZsh": true,
             "configureZshAsDefaultShell": true,
-            "installOhMyZsh": true
-        }
+            "installOhMyZsh": true,
+        },
     },
     "customizations": {
         "vscode": {
@@ -21,7 +28,7 @@
                 "llvm-vs-code-extensions.vscode-clangd",
                 "notskm.clang-tidy",
                 "twxs.cmake",
-                "ms-vscode.makefile-tools"
+                "ms-vscode.makefile-tools",
             ],
             "settings": {
                 "C_Cpp.clang_format_style": "file",
@@ -30,14 +37,20 @@
                 "editor.formatOnSave": true,
                 "cmake.configureOnOpen": false,
                 "C_Cpp.default.cppStandard": "c++17",
-                "C_Cpp.default.compilerArgs": ["-Wall", "-Wextra", "-Wpedantic"]
-            }
-        }
+                "C_Cpp.default.compilerArgs": [
+                    "-Wall",
+                    "-Wextra",
+                    "-Wpedantic",
+                ],
+            },
+        },
     },
-    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+    "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && git config --global gpg.format ssh && git config --global commit.gpgsign true",
+    "postStartCommand": "sudo chown vscode:vscode /tmp/1password-agent.sock",
     "remoteEnv": {
         "ASAN_OPTIONS": "detect_leaks=1:symbolize=1",
-        "UBSAN_OPTIONS": "print_stacktrace=1"
+        "UBSAN_OPTIONS": "print_stacktrace=1",
+        "SSH_AUTH_SOCK": "/tmp/1password-agent.sock",
     },
-    "containerUser": "vscode"
+    "containerUser": "vscode",
 }
